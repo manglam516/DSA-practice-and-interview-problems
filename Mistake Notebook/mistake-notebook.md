@@ -30,6 +30,29 @@ RECHECK
 ---
 
 ---
+
+## 1 December, 2026
+### Read-Write Pointer Pattern (In-place Array Modification)
+
+- Instead of moving invalid elements to the end, move valid elements towards their correct positions by overwriting.
+- The `read` pointer traverses the array, while the `write` pointer tracks the next position for a valid element.
+- If the current element satisfies the required condition, copy it to `nums[write]` and increment `write`.
+- If the element is invalid, simply skip it without shifting any elements.
+- The `write` pointer ultimately represents the length of the valid portion of the array.
+- For a sorted array allowing at most `k` duplicates, compare the current element with `nums[write-k]` after retaining the first `k` elements.
+- Useful for removing duplicates, removing specific elements, filtering arrays and moving zeroes while preserving relative order.
+- Avoids unnecessary shifting and swapping, reducing O(n²) approaches to O(n) in suitable problems.
+
+**Time Complexity:** O(n)
+**Space Complexity:** O(1)
+
+**Key Intuition:** Focus on retaining valid elements rather than removing invalid ones.
+
+---
+
+---
+
+---
 ## 25 November,2026
 ## Two Pointers – Intuition & Pattern Revision
 
