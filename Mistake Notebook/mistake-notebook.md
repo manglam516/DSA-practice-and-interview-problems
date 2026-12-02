@@ -29,6 +29,44 @@ RECHECK
 
 ---
 
+## 2 December
+## Sliding Window
+
+### Fixed-Size Sliding Window
+
+**Intuition:** When a problem involves finding the maximum, minimum, average, sum, or frequency within a contiguous subarray or substring of a given size `k`, think of a fixed-size sliding window. Instead of recalculating the result for every window, reuse the previous window's information by adding the incoming element and removing the outgoing element. The window size remains constant throughout the traversal.
+
+**Pattern Recognition:** Look for keywords like "exactly k consecutive elements", "subarray of size k", or "maximum average of k elements". The important observation is that consecutive windows share most of their elements, making repeated computation unnecessary.
+
+### Variable-Size Sliding Window
+
+**Intuition:** When the window size is not predetermined and depends on a condition, think of a variable-size sliding window. Expand the window to include more elements and shrink it whenever the required constraint is violated. Maintain relevant information such as sum, frequency, distinct elements, or zero count to determine the validity of the window. For maximum-length problems, update the answer after restoring validity. For minimum-length problems, update the answer while the required condition is satisfied, before shrinking further.
+
+**Pattern Recognition:** Look for keywords like "longest substring", "smallest subarray", "at most k", "without repeating characters", or "minimum length satisfying a condition". The key observation is that expanding and shrinking the window must affect the condition predictably. For example, sum-based sliding windows may not work when negative numbers are present.
+
+### Things to Remember
+
+- Sliding window generally deals with contiguous subarrays or substrings.
+- Fixed window: size is given, and the result is optimized.
+- Variable window: condition is given, and the window size is optimized.
+- Window length = `right - left + 1`.
+- Use a frequency map when tracking occurrences or distinct elements.
+- Use a counter when tracking a specific constraint, such as zeros.
+- Nested while loops do not necessarily mean O(n²).
+- Time complexity is generally O(n), as both pointers move forward
+  at most n times.
+- Space complexity depends on the auxiliary data structure used.
+
+### Practice Problems
+
+- Fixed Size: LC 643, LC 1456
+- Variable Size: LC 3, LC 209, LC 1004
+
+---
+
+---
+
+
 ---
 
 ## 1 December, 2026
