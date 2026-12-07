@@ -76,6 +76,57 @@ RECHECK
 **Time Complexity:** O(n)
 **Space Complexity:** O(1)
 
+### Sliding Window Technique — Exactly K = AtMost(K) - AtMost(K-1)
+
+**Reference Problem:** LeetCode 930 — Binary Subarrays With Sum
+
+**Core Intuition:** Counting subarrays satisfying an exact constraint
+is often difficult using a traditional sliding window because multiple
+valid subarrays can end at the same right pointer. Instead of directly
+counting subarrays with exactly K, convert the problem into two simpler
+sliding window problems.
+
+**Golden Formula:**
+
+    Exactly(K) = AtMost(K) - AtMost(K-1)
+
+AtMost(K) contains all subarrays satisfying values from 0 to K.
+Subtracting AtMost(K-1) eliminates everything below K, leaving only
+the subarrays satisfying exactly K.
+
+**How AtMost(K) Works:**
+- Expand the window using the right pointer.
+- Shrink the window whenever the constraint exceeds K.
+- Once the window becomes valid, all subarrays ending at right
+  and starting between left and right are valid.
+- Add `right - left + 1` to the count.
+- Return 0 immediately if K < 0.
+
+**Pattern Recognition:**
+Whenever a question asks for the number of subarrays satisfying
+EXACTLY K of something, consider whether counting AT MOST K
+is easier using a sliding window.
+
+**Applicable Problems:**
+- LC 930 — Binary Subarrays With Sum
+- LC 1248 — Count Number of Nice Subarrays
+- LC 992 — Subarrays with K Different Integers
+
+**Things to Remember:**
+- Exact constraints are not always directly suitable for sliding windows.
+- At-most constraints are easier because of their monotonic nature.
+- `right - left + 1` counts all newly formed valid subarrays.
+- For sum-based problems, this sliding window technique requires
+  non-negative elements. For negative elements, consider prefix sum
+  with a hashmap.
+- The mathematical transformation is the key, not the implementation.
+
+**Mental Trigger:** Exactly K? Think AtMost(K) - AtMost(K-1).
+
+**Time Complexity:** O(n) — two linear traversals.
+**Space Complexity:** O(1) for LC 930 and LC 1248; O(k) auxiliary
+frequency-map space for LC 992 with zero-frequency entries removed.
+
 ## 2 December
 ## Sliding Window
 
