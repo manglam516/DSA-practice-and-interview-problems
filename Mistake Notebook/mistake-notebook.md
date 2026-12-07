@@ -58,6 +58,24 @@ RECHECK
 **Time Complexity:** O(n + m)
 **Space Complexity:** O(1) for a fixed character set.
 
+### LeetCode 713 — Subarray Product Less Than K
+
+**Pattern:** Variable Sliding Window + Counting Subarrays
+
+**Intuition:** Since all elements are positive integers, expanding the window can only increase or maintain the product, while shrinking can only decrease or maintain it. Expand by multiplying `nums[right]` and shrink by dividing by `nums[left]` whenever `product >= k`.
+
+**Key Observation:** Once the window becomes valid, every subarray ending at `right` and starting anywhere between `left` and `right` is also valid. Therefore, add `right - left + 1` to the result at each iteration.
+
+**Things to Remember:**
+- Return `0` immediately if `k <= 1`.
+- Shrink using `while`, not `if`, to ensure window validity.
+- Count subarrays only after restoring window validity.
+- `right - left + 1` counts newly formed valid subarrays, avoiding double counting.
+- Recognize this pattern when asked to count contiguous subarrays satisfying a monotonic constraint.
+
+**Time Complexity:** O(n)
+**Space Complexity:** O(1)
+
 ## 2 December
 ## Sliding Window
 
