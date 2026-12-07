@@ -28,6 +28,35 @@ RECHECK
 ---
 
 ---
+## 7 December, 2026
+### LeetCode 76 — Minimum Window Substring
+
+**Pattern:** Variable Sliding Window + Frequency Map
+
+**Intuition:** Find the smallest substring that contains all the characters of `t`, including duplicates. Expand the window until it becomes valid, then shrink it as much as possible while maintaining validity. Unlike comparing two frequency maps repeatedly, maintain a single frequency map representing the remaining required characters and a counter representing the total number of matched characters.
+
+**Key Logic:**
+- Initially, store the frequency of every character of `t` in the map.
+- While expanding, if `mp[s[right]] > 0`, the character is still required, so increment `count`. Decrement its frequency regardless.
+- When `count == t.length()`, the window is valid. Update the minimum length and starting index before shrinking.
+- While shrinking, increment `mp[s[left]]`. If its frequency becomes positive, a required character is now missing, so decrement `count`.
+- Continue expanding and shrinking until the entire string is traversed.
+
+**Meaning of Frequency Map Values:**
+- Positive: More occurrences of the character are required.
+- Zero: The exact required frequency is satisfied.
+- Negative: Extra occurrences of the character are present.
+
+**Things to Remember:**
+- While expanding, check the frequency BEFORE decrementing it.
+- While shrinking, check the frequency AFTER incrementing it.
+- `count` tracks total matched characters, not distinct characters.
+- Negative frequencies help remove redundant characters without invalidating the window.
+- Store the starting index and minimum length instead of generating substrings repeatedly.
+- Recognize this pattern whenever a question asks for the smallest contiguous window satisfying a frequency-based requirement.
+
+**Time Complexity:** O(n + m)
+**Space Complexity:** O(1) for a fixed character set.
 
 ## 2 December
 ## Sliding Window
