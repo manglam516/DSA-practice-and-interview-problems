@@ -28,6 +28,267 @@ RECHECK
 ---
 
 ---
+
+
+# Binary Search & Binary Search on Answers
+
+## 1. Traditional Binary Search — Intuition
+
+Binary search eliminates approximately half of the remaining search space in each iteration. In a sorted array, comparing the middle element with the target tells us which half cannot contain the answer.
+
+```text
+Array:   2   5   8   12   16   23   38   45   56
+         L                 M                   R
+Target = 23
+16 < 23 → discard mid and everything to its left.
+                         23   38   45   56
+                          L    M         R
+38 > 23 → discard mid and everything to its right.
+                         23
+                        L/M/R → Found
+```
+
+### Standard template
+
+```cpp
+int binarySearch(vector<int>& nums, int target) {
+    int low = 0, high = (int)nums.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) return mid;
+        else if (nums[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+```
+
+- `low <= high`: even a single remaining candidate must be checked.
+- `low + (high - low) / 2`: avoids overflow from adding the bounds for ordinary nonnegative index ranges.
+- `mid + 1` and `mid - 1`: exclude the already evaluated candidate.
+- Time: **O(log N)**; auxiliary space: **O(1)**.
+
+## 2. Lower Bound and Upper Bound — Boundary Search
+
+- **Lower bound:** first index with value >= target.
+- **Upper bound:** first index with value > target.
+
+```text
+Target = 4
+Index:     0   1   2   3   4   5   6
+Array:     1   2   4   4   4   6   8
+                   ^           ^
+              Lower bound   Upper bound
+                   2           5
+```
+
+Notice the important difference: even when we find a valid answer, **we store it and continue searching for a better answer.**
+
+Useful applications include finding the first and last occurrence, counting duplicates, finding insertion positions and finding floor and ceil values.
+
+```cpp
+int lowerBound(vector<int>& nums, int target) {
+    int low = 0, high = (int)nums.size() - 1;
+    int ans = nums.size();
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] >= target) {
+            ans = mid;
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+    return ans;
+}
+```
+
+For upper bound, change `>=` to `>`.
+
+```cpp
+int lb = lower_bound(v.begin(), v.end(), target) - v.begin();
+int ub = upper_bound(v.begin(), v.end(), target) - v.begin();
+```
+
+- Count of target = `ub - lb`.
+- First occurrence = `lb`, last occurrence = `ub - 1`, only if `lb < ub`.
+- Insertion position before equal elements = `lb`.
+- Floor (largest value <= target) = `v[ub - 1]` if `ub > 0`.
+- Ceil (smallest value >= target) = `v[lb]` if `lb < v.size()`.
+- Both bounds return `n` if no qualifying element exists.
+
+## 3. Monotonicity — The Real Foundation
+
+**Binary search does not necessarily require a sorted array. It requires a search space where a condition behaves monotonically. Monotonic means that once a condition changes from false to true (or true to false), it does not change back.**
+
+```text
+First true:   F  F  F  F  T  T  T  T
+                         ^
+Last true:    T  T  T  T  F  F  F  F
+                      ^
+Invalid:      F  T  F  T  F  T  F  T
+```
+
+A monotonic predicate may also be entirely true or entirely false. Handle those boundary cases.
+
+The array itself need not be sorted if the candidate answers have a monotonic feasibility condition. In modified binary search (e.g. rotated arrays), a reliable directional elimination property can also justify discarding half without a globally monotonic array.
+
+**Recognition:** Ask whether evaluating the middle candidate gives enough information to safely discard an entire half of the search space.
+
+## 4. Binary Search on Answers — Intuition
+
+In binary search on answers, **we search among all possible values of the answer itself.**
+
+Instead of directly calculating the optimal answer, convert the optimization problem into a decision problem: **Is this candidate answer feasible?** If feasibility is monotonic, binary search can find the optimal boundary.
+
+### Pattern recognition checklist
+
+1. What quantity am I optimizing? (Speed, time, capacity, distance, allocation.)
+2. What are the smallest and largest possible candidate answers? Establish `low` and `high`.
+3. Can I write a `check(mid)` function to determine whether a candidate is feasible?
+4. If a candidate is feasible, are all larger candidates feasible, or all smaller candidates feasible? Prove this.
+5. Do I need the minimum valid answer (first true) or maximum valid answer (last true)?
+
+### Common signals
+
+- Minimum speed / minimum time / minimum capacity.
+- Maximum possible allocation / maximum minimum distance.
+- Minimize the maximum workload / maximize the minimum value.
+- Brute force tries every possible answer, but checking one candidate is relatively easy.
+
+These phrases are hints, not proof. Always verify monotonicity before applying binary search.
+
+## 5. Two Universal Templates
+
+Almost every standard binary search on answers problem can be reduced to one of these two templates.
+
+### Minimum valid answer
+
+**First true**
+
+```text
+Candidates:  1  2  3  4  5  6  7
+Feasible:    F  F  F  T  T  T  T
+                      ^
+               Minimum valid answer
+```
+
+When mid is valid, store it and search left for a smaller valid answer. When mid is invalid, discard the left half.
+
+```cpp
+long long ans = -1;
+while (low <= high) {
+    long long mid = low + (high - low) / 2;
+    if (check(mid)) {
+        ans = mid;
+        high = mid - 1;
+    } else {
+        low = mid + 1;
+    }
+}
+return ans;
+```
+
+### Maximum valid answer
+
+**Last true**
+
+```text
+Candidates:  1  2  3  4  5  6  7
+Feasible:    T  T  T  T  F  F  F
+                      ^
+               Maximum valid answer
+```
+
+When mid is valid, store it and search right for a larger valid answer. When mid is invalid, discard the right half.
+
+```cpp
+long long ans = -1;
+while (low <= high) {
+    long long mid = low + (high - low) / 2;
+    if (check(mid)) {
+        ans = mid;
+        low = mid + 1;
+    } else {
+        high = mid - 1;
+    }
+}
+return ans;
+```
+
+These templates assume integer candidates, appropriate monotonicity, and that `-1` is a suitable no-answer sentinel. Use sufficiently wide integer types for bounds and arithmetic.
+
+| Condition | Minimum valid | Maximum valid |
+|---|---|---|
+| Pattern | F F F T T T | T T T F F F |
+| Mid valid | Store, move left | Store, move right |
+| Mid invalid | Move right | Move left |
+
+## 6. Representative Patterns
+
+### LC 69 — Sqrt(x): Maximum valid answer
+
+Search among integers from 0 to x. A candidate is valid if its square is <= x. If a number is valid, every smaller nonnegative number is valid. Find the last true.
+
+```text
+x = 27
+Candidate:  0  1  2  3  4  5  6  7
+Valid:      T  T  T  T  T  T  F  F
+                           ^
+Answer = 5
+```
+
+### LC 875 — Koko Eating Bananas: Minimum valid answer
+
+Search for eating speed, not an array element. Bounds are 1 and the largest pile. Increasing speed cannot increase the required time, so feasibility follows FFFTTT. Find the first true.
+
+```cpp
+bool check(const vector<int>& piles, int speed, int h) {
+    long long hours = 0;
+    for (int pile : piles)
+        hours += (pile + 1LL * speed - 1) / speed;
+    return hours <= h;
+}
+```
+
+For piles `[3, 6, 7, 11]` and `h = 8`:
+
+```text
+Speed:   1   2   3   4   5   6   ...  11
+Hours:  27  15  10   8   8   6   ...   4
+Valid:   F   F   F   T   T   T   ...   T
+                     ^
+Minimum speed = 4
+```
+
+### Other recurring patterns
+
+| Problem | Search space | Feasibility intuition | Boundary |
+|---|---|---|---|
+| LC 1283 — Smallest Divisor | Divisor | Larger divisor reduces rounded sum | First true |
+| LC 1011 — Ship Packages | Capacity | Larger capacity cannot require more days | First true |
+| LC 1482 — Bouquets | Days | Waiting longer cannot reduce available bouquets | First true |
+| LC 410 — Split Array Largest Sum | Maximum allowed subarray sum | Larger limit makes partitioning easier (nonnegative array) | First true |
+| LC 1552 — Magnetic Force | Minimum distance | Smaller distance makes placement easier | Last true |
+| LC 2226 — Maximum Candies | Candies per child | Smaller allocation makes serving all children easier | Last true |
+
+## 7. Complexity and Common Mistakes
+
+If the candidate range contains M integers and `check()` takes O(C), total time is **O(C log(M + 1))**. For an O(N) feasibility function, this becomes O(N log(M + 1)). Auxiliary space depends on the check function; binary search itself uses O(1).
+
+- Do not return immediately when `check(mid)` is true: a better valid answer may exist.
+- Do not confuse searching array indices with searching candidate answer values.
+- Choose bounds that include every potentially optimal answer; tight bounds improve efficiency.
+- Verify monotonicity, rather than assuming every minimization problem supports binary search.
+- Watch for integer overflow in sums, products and ceiling division.
+- Handle impossible cases and single-candidate search spaces.
+- For positive integers, ceiling division is `(a + 1LL * b - 1) / b`.
+
+## 8. Quick Revision — Mental Model
+
+Traditional binary search eliminates elements using comparisons. Binary search on answers eliminates candidate answers using a feasibility condition. Lower and upper bounds are boundary searches, not merely equality searches. Whenever a problem asks for an optimal value, think: can I guess an answer, efficiently verify it, and use that result to rule out an entire half? If yes, identify the bounds, prove monotonicity, and find the first or last true. The difficult part is usually designing the feasibility function, not writing the binary search loop.
+
+
 ## 7 December, 2026
 ### LeetCode 76 — Minimum Window Substring
 
