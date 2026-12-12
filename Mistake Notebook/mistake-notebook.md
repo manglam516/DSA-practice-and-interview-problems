@@ -28,6 +28,25 @@ RECHECK
 ---
 
 ---
+### Binary Search on Answers — Pattern Recognition
+
+Whenever a problem asks to **minimize the maximum, maximize the minimum, or find the minimum/maximum feasible value**, think of Binary Search on Answers. Instead of searching for an element in an array, search over the range of possible answers. The key requirement is a **monotonic feasibility function**.
+
+- **First True (F F F T T T):** Find the minimum feasible answer. If feasible, store the answer and search left.
+- **Last True (T T T F F F):** Find the maximum feasible answer. If feasible, store the answer and search right.
+
+#### LC 1482 — Minimum Days to Make Bouquets (First True)
+If bouquets can be made in `d` days, they can also be made on any later day. The feasibility function counts consecutive bloomed flowers, resets on encountering an unbloomed flower, and ensures flowers are not reused.
+
+#### LC 1552 — Magnetic Force Between Two Balls (Last True)
+If balls can be placed with a minimum distance `d`, they can also be placed with any smaller minimum distance. Use greedy placement at the earliest valid basket. Always calculate distance from the **last occupied basket**, not the previous basket. Since `m` balls create `m-1` gaps, a tighter upper bound is `(max-min)/(m-1)`.
+
+#### Things to Remember
+- Identify the answer space and its monotonic property.
+- Determine whether the problem requires First True or Last True.
+- Choose the tightest valid search boundaries.
+- The main challenge is designing the feasibility function, not binary search itself.
+- General complexity: O(cost of feasibility check × log(search space size)), plus preprocessing.
 
 
 # Binary Search & Binary Search on Answers
