@@ -28,6 +28,43 @@ RECHECK
 ---
 
 ---
+## Search in Rotated Sorted Array with Duplicates (LC 81)
+
+### Pattern Recognition
+- Rotated sorted array with duplicate elements.
+- Similar to LC 33, identify the sorted half and check whether
+  the target lies within its range.
+- However, duplicates can make identifying the sorted half ambiguous.
+
+### How Duplicates Create Ambiguity
+Consider:
+- [1, 0, 1, 1, 1] → right half is sorted.
+- [1, 1, 1, 0, 1] → left half is sorted.
+
+In both cases, nums[low] == nums[mid] == nums[high].
+
+Despite having identical boundary and middle values, the rotation
+point lies in different halves. Therefore, we cannot reliably
+determine which half to eliminate.
+
+### Intuition
+- First, check whether nums[mid] == target.
+- If nums[low] == nums[mid] == nums[high], shrink both boundaries
+  using low++ and high--.
+- This is safe because these boundary values are already confirmed
+  not to be the target.
+- Once the ambiguity is resolved, apply the standard rotated
+  sorted array binary search logic (LC 33).
+
+### Key Takeaway
+**When duplicates prevent reliable elimination of half the search
+space, discard only the elements that are guaranteed not to be
+the target.**
+
+Never eliminate a search region based on an ambiguous condition.
+
+Time: O(log n) typically, O(n) worst case due to duplicates.
+Space: O(1).
 
 ## Staircase Search (LC 240)
 
