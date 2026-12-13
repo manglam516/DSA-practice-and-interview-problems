@@ -28,6 +28,29 @@ RECHECK
 ---
 
 ---
+
+## Staircase Search (LC 240)
+
+### Pattern Recognition
+- Matrix is independently sorted row-wise and column-wise.
+- The flattened matrix is not necessarily sorted.
+- Think of eliminating an entire row or column rather than forcing binary search.
+
+### Intuition
+Start from the **top-right corner**, where elements to the left are
+smaller or equal and elements below are greater or equal.
+
+- If current > target → move left, eliminating the current column.
+- If current < target → move down, eliminating the current row.
+- If current == target → return true.
+
+Starting from the bottom-left corner also works with reversed directions.
+
+### Key Takeaway
+**Choose a starting position where the two available directions have
+opposite ordering properties, allowing safe elimination of the search space.**
+
+Time: O(m + n) | Space: O(1)
 ### Binary Search on Answers — Pattern Recognition
 
 Whenever a problem asks to **minimize the maximum, maximize the minimum, or find the minimum/maximum feasible value**, think of Binary Search on Answers. Instead of searching for an element in an array, search over the range of possible answers. The key requirement is a **monotonic feasibility function**.
