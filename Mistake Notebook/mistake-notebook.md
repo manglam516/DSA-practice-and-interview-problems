@@ -28,6 +28,83 @@ RECHECK
 ---
 
 ---
+## Binary Search on Answers — Contiguous Partitioning (LC 1011 & LC 410)
+
+### Pattern Recognition
+- Divide an array into contiguous groups while preserving the original order.
+- Minimize the maximum sum or capacity of any group.
+- A constraint is given on the maximum or exact number of groups.
+- Think of **Binary Search on Answers + Greedy Feasibility Check**.
+
+Both problems follow the **Minimum Valid Answer (First True)** pattern.
+
+### Identifying the Search Space
+- Lower bound = Maximum element of the array.
+  Every individual element must fit into a group.
+- Upper bound = Sum of all elements.
+  All elements can fit into a single group.
+
+### Greedy Feasibility Check
+For a candidate answer, keep adding elements to the current group
+until adding another element would exceed the allowed limit.
+
+When the limit is exceeded, start a new group.
+
+This greedy approach gives the minimum number of groups required
+for that candidate answer.
+
+### Monotonic Property
+As the allowed capacity or maximum sum increases, the number of
+groups required either decreases or remains unchanged.
+
+If a candidate answer is feasible, every greater answer is also feasible.
+
+False False False True True True
+                  ↑
+            Minimum valid answer
+
+Whenever a valid answer is found, store it and continue searching
+for a smaller valid answer.
+
+### LC 1011 — Capacity to Ship Packages Within D Days
+- Candidate answer: Ship capacity.
+- Groups: Packages shipped on each day.
+- Feasibility condition: Required days <= Given days.
+- Objective: Minimize the ship capacity.
+
+### LC 410 — Split Array Largest Sum
+- Candidate answer: Maximum allowed subarray sum.
+- Groups: Contiguous subarrays.
+- Feasibility condition: Required subarrays <= k.
+- Objective: Minimize the largest subarray sum.
+
+### Why <= k Instead of == k?
+Even when the question demands exactly k subarrays, the feasibility
+check should use <= k.
+
+The greedy check calculates the minimum number of subarrays required.
+If fewer than k subarrays are required, we can split them further
+without increasing the maximum subarray sum because all elements
+are non-negative and k <= n.
+
+Using == k breaks the monotonic property required for binary search.
+
+### Common Mistakes
+- Using += inside the feasibility condition, causing double addition.
+- Using strict inequality or equality instead of <=.
+- Counting the last group based on sum != 0, since a group containing
+  only zeros is also valid. Prefer initializing the group count to 1.
+
+### Key Takeaway
+**Whenever a problem asks to minimize the maximum workload, capacity,
+or sum across contiguous groups, think of binary search on the
+maximum allowed limit and greedily calculate the groups required.**
+
+Time: O(n × log(S - M + 1))
+Space: O(1)
+
+S = Sum of all elements
+M = Maximum element
 ## Search in Rotated Sorted Array with Duplicates (LC 81)
 
 ### Pattern Recognition
