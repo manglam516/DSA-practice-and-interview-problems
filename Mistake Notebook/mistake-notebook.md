@@ -28,6 +28,15 @@ RECHECK
 ---
 
 ---
+### LC 719 – Find K-th Smallest Pair Distance
+
+**Pattern: Binary Search on Answers + Sorting + Sliding Window Counting.** Whenever a problem asks for the kth smallest value and explicitly generating all possible candidates is expensive, think of binary search on the range of possible answers. Instead of generating all pair distances, ask: **How many pairs have a distance <= mid?** As mid increases, the number of valid pairs increases monotonically (or remains unchanged), making this a **First True / Minimum Valid Answer** problem with the condition `count >= k`. Sort the array to enable efficient counting using a sliding window. For every right pointer, keep shrinking the window until `nums[right] - nums[left] <= mid`. Since the array is sorted, every element between left and right can form a valid pair with right, so add `right - left` to the count (not `right - left + 1`, since an element cannot pair with itself). Always count after restoring window validity.
+
+**Connection with LC 378:** Both problems follow the same pattern of finding the kth smallest value by counting candidates <= mid. LC 378 uses staircase traversal, whereas LC 719 uses sliding window counting. The outer binary search remains identical; only the counting mechanism changes.
+
+**Generalized Pattern Recognition:** Whenever you encounter a kth smallest problem, ask whether you can establish an answer range, efficiently count candidates <= mid, and establish monotonicity. If yes, consider binary search on answers. Do not focus on generating the candidates; focus on counting them efficiently.
+
+**Time:** O(n log n + n log(D+1)), where D = max(nums) - min(nums).
 ### LC 378 – Kth Smallest Element in a Sorted Matrix
 
 **Pattern: Binary Search on Answers + Staircase Traversal.** Whenever asked to find the kth smallest element in a sorted matrix, think of searching over the **range of values rather than indices**. Set `low = matrix[0][0]` and `high = matrix[n-1][n-1]`. For every `mid`, count the elements <= mid. If `count < k`, search for a larger value; otherwise, store `mid` and search for a smaller valid answer (**First True / Minimum Valid Answer**). To count efficiently, use staircase traversal (LC 240) starting from the top-right corner. If the current element <= mid, all elements to its left are also valid, so add `col + 1` to the count and move down; otherwise, move left. **Key intuition:** The count of elements <= mid increases monotonically as mid increases, making binary search possible. Even if mid is not present in the matrix, the smallest value satisfying `count >= k` will be the kth smallest element. **Time:** O(n log(max-min+1)), **Space:** O(1).
