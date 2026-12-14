@@ -28,6 +28,9 @@ RECHECK
 ---
 
 ---
+### LC 378 – Kth Smallest Element in a Sorted Matrix
+
+**Pattern: Binary Search on Answers + Staircase Traversal.** Whenever asked to find the kth smallest element in a sorted matrix, think of searching over the **range of values rather than indices**. Set `low = matrix[0][0]` and `high = matrix[n-1][n-1]`. For every `mid`, count the elements <= mid. If `count < k`, search for a larger value; otherwise, store `mid` and search for a smaller valid answer (**First True / Minimum Valid Answer**). To count efficiently, use staircase traversal (LC 240) starting from the top-right corner. If the current element <= mid, all elements to its left are also valid, so add `col + 1` to the count and move down; otherwise, move left. **Key intuition:** The count of elements <= mid increases monotonically as mid increases, making binary search possible. Even if mid is not present in the matrix, the smallest value satisfying `count >= k` will be the kth smallest element. **Time:** O(n log(max-min+1)), **Space:** O(1).
 
 ### LC 981 – Time Based Key-Value Store
 
