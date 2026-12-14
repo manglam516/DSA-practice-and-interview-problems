@@ -28,6 +28,10 @@ RECHECK
 ---
 
 ---
+
+### LC 981 – Time Based Key-Value Store
+
+**Pattern: Design + HashMap + Binary Search (Last True).** In design-type questions, first understand the requirements of each operation, identify what information needs to be stored, and then choose a data structure that makes those operations efficient. Here, each key needs to maintain a history of values, so use `unordered_map<string, vector<pair<int, string>>>`, where each pair stores `{timestamp, value}`. The important observation is that timestamps are given in strictly increasing order, meaning `push_back()` automatically maintains sorted order without additional sorting. For `get()`, the requirement of finding the largest timestamp <= target immediately hints at **Binary Search (Floor of Target / Last True)**. Whenever a valid timestamp is found, store its value and continue searching towards the right. If no valid timestamp exists, return an empty string. **Key takeaway for design problems:** Do not jump directly into implementation. Break down the required operations, identify constraints and useful guarantees, choose appropriate data structures, and combine familiar algorithmic patterns to optimize each operation. Whenever a problem involves historical data, versioning, or retrieving the latest record before a given time, think of sorted records combined with binary search. **Time:** set() O(1) amortized, get() O(log n). **Space:** O(N), where N is the total number of stored records.
 ## Binary Search on Answers — Contiguous Partitioning (LC 1011 & LC 410)
 
 ### Pattern Recognition
